@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orollar Osha — 6 ta orol, 6 ta hayot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean-deep:#0B2B3C;
+    --ocean-teal:#146B79;
+    --sand:#E8C77E;
+    --asphalt:#14151A;
+    --coral:#FF6B4A;
+    --foam:#F2F6F5;
+    --font-display:'Bungee', system-ui, sans-serif;
+    --font-body:'Manrope', system-ui, sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    font-family:var(--font-body);
+    background:var(--asphalt);
+    color:var(--foam);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; }
+  img,svg{ display:block; max-width:100%; }
+
+  :focus-visible{
+    outline:3px solid var(--coral);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3{ font-family:var(--font-display); letter-spacing:0.5px; }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    opacity:0.75;
+    display:block;
+    margin-bottom:14px;
+  }
+
+  /* ---------- language switcher ---------- */
+  .lang-switch{
+    position:fixed;
+    top:20px; left:20px;
+    z-index:60;
+    display:flex;
+    gap:4px;
+    background:rgba(20,21,26,0.6);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(242,246,245,0.15);
+    border-radius:999px;
+    padding:4px;
+  }
+  .lang-switch button{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:1px;
+    background:transparent;
+    border:none;
+    color:rgba(242,246,245,0.6);
+    padding:6px 12px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .lang-switch button:hover{ color:var(--foam); }
+  .lang-switch button.active{
+    background:var(--coral);
+    color:#14151A;
+    font-weight:600;
+  }
+
+  /* ---------- nav dots ---------- */
+  .dots{
+    position:fixed;
+    right:22px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .dots a{
+    width:11px; height:11px;
+    border-radius:50%;
+    border:2px solid rgba(242,246,245,0.4);
+    background:transparent;
+    transition:all .25s ease;
+    position:relative;
+  }
+  .dots a::after{
+    content:attr(data-n);
+    position:absolute;
+    right:22px; top:50%;
+    transform:translateY(-50%);
+    font-family:var(--font-mono);
+    font-size:11px;
+    background:rgba(0,0,0,0.75);
+    padding:3px 8px;
+    border-radius:4px;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .dots a:hover::after{ opacity:1; }
+  .dots a.active{
+    background:var(--coral);
+    border-color:var(--coral);
+    box-shadow:0 0 0 4px rgba(255,107,74,0.25);
+  }
+  @media (max-width:820px){ .dots{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(20,107,121,0.55), transparent 60%),
+      linear-gradient(180deg, var(--asphalt) 0%, var(--ocean-deep) 60%, var(--ocean-teal) 130%);
+    overflow:hidden;
+    padding:120px 24px 100px;
+  }
+  .hero .waves{
+    position:absolute;
+    left:0; right:0; bottom:-2px;
+    width:100%;
+    opacity:0.9;
+  }
+  .hero .waves path{ animation: waveShift 9s ease-in-out infinite; }
+  .hero .waves .w2{ animation-duration:12s; opacity:0.55; }
+  @keyframes waveShift{
+    0%,100%{ transform:translateX(0); }
+    50%{ transform:translateX(-40px); }
+  }
+  .hero .kicker{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--sand);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(40px, 8vw, 92px);
+    line-height:1.02;
+    color:var(--foam);
+    text-shadow:0 6px 40px rgba(0,0,0,0.35);
+  }
+  .hero h1 span{ color:var(--coral); }
+  .hero p.tagline{
+    max-width:560px;
+    margin:26px auto 0;
+    font-size:18px;
+    color:rgba(242,246,245,0.85);
+  }
+  .hero .meta-row{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:44px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--sand);
+  }
+  .hero .meta-row b{ color:var(--foam); font-weight:600; }
+  .scroll-cue{
+    position:absolute;
+    bottom:34px; left:50%;
+    transform:translateX(-50%);
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:2px;
+    color:rgba(242,246,245,0.55);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue .line{
+    width:1px; height:34px;
+    background:linear-gradient(180deg, rgba(242,246,245,0.7), transparent);
+    animation:scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%{ transform:scaleY(0); transform-origin:top; }
+    50%{ transform:scaleY(1); transform-origin:top; }
+    51%{ transform-origin:bottom; }
+    100%{ transform:scaleY(0); transform-origin:bottom; }
+  }
+
+  /* ---------- concept ---------- */
+  .concept{
+    background:var(--asphalt);
+    padding:120px 0 100px;
+    border-bottom:1px solid rgba(242,246,245,0.08);
+  }
+  .concept .grid{
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:60px;
+    align-items:start;
+  }
+  .concept h2{
+    font-size:clamp(28px,4vw,40px);
+    color:var(--foam);
+  }
+  .concept .body p{
+    color:rgba(242,246,245,0.78);
+    font-size:17px;
+    margin-bottom:18px;
+  }
+  .concept .body p:last-child{ margin-bottom:0; }
+  .concept .body strong{ color:var(--sand); font-weight:700; }
+  @media (max-width:760px){
+    .concept .grid{ grid-template-columns:1fr; gap:24px; }
+  }
+
+  /* ---------- archipelago map ---------- */
+  .map{
+    background:linear-gradient(180deg, var(--asphalt), var(--ocean-deep));
+    padding:100px 0 130px;
+    text-align:center;
+  }
+  .map h2{
+    font-size:clamp(26px,4vw,38px);
+    margin-bottom:8px;
+  }
+  .map p.sub{
+    color:rgba(242,246,245,0.65);
+    max-width:520px;
+    margin:0 auto 50px;
+  }
+  .map-svg-wrap{ position:relative; }
+  .island-btn{
+    display:block;
+    background:none; border:none; cursor:pointer;
+    color:var(--foam);
+    font-family:var(--font-body);
+  }
+  .island-btn circle.ring{ transition:r .2s ease, opacity .2s ease; }
+  .island-btn:hover circle.ring, .island-btn:focus-visible circle.ring{ r:26; }
+  .island-btn text.num{ font-family:var(--font-mono); font-weight:600; }
+  .island-btn text.label{ font-family:var(--font-mono); font-size:11px; letter-spacing:1px; }
+
+  /* ---------- island sections (shared) ---------- */
+  .island{
+    position:relative;
+    padding:130px 0;
+    overflow:hidden;
+  }
+  .island .wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .island .emoji-mark{
+    font-size:80px;
+    line-height:1;
+    margin-bottom:26px;
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,0.35));
+  }
+  .island h3{
+    font-size:clamp(30px,4.5vw,48px);
+    margin-bottom:18px;
+  }
+  .island p.desc{
+    font-size:17px;
+    max-width:460px;
+    opacity:0.9;
+  }
+  .island .stats{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .island .stat{
+    border-left:2px solid rgba(255,255,255,0.25);
+    padding-left:16px;
+  }
+  .island .stat .k{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    opacity:0.65;
+    display:block;
+    margin-bottom:4px;
+  }
+  .island .stat .v{ font-size:16px; font-weight:600; }
+  .island .index-mark{
+    position:absolute;
+    font-family:var(--font-display);
+    font-size:min(38vw, 340px);
+    line-height:1;
+    opacity:0.06;
+    top:50%; right:-4%;
+    transform:translateY(-50%);
+    z-index:1;
+    user-select:none;
+    pointer-events:none;
+  }
+  @media (max-width:820px){
+    .island .wrap{ grid-template-columns:1fr; }
+    .island{ padding:90px 0; }
+  }
+
+  /* island-specific atmospheres */
+  #island-1{
+    background:linear-gradient(160deg, #2B1B0E 0%, #5C3A17 55%, #B87B2E 130%);
+  }
+  #island-1 .stat{ border-color:var(--sand); }
+  #island-1 .eyebrow, #island-1 h3{ color:var(--sand); }
+
+  #island-2{
+    background:linear-gradient(160deg, #071C24 0%, #0E3A44 60%, #1C5C69 130%);
+  }
+  #island-2 .stat{ border-color:#FFC93C; }
+  #island-2 .eyebrow, #island-2 h3{ color:#FFC93C; }
+
+  #island-3{
+    background:linear-gradient(160deg, #241A10 0%, #4A3728 55%, #6E5A3C 130%);
+  }
+  #island-3 .stat{ border-color:#B7C36A; }
+  #island-3 .eyebrow, #island-3 h3{ color:#B7C36A; }
+
+  #island-4{
+    background:radial-gradient(circle at 30% 20%, #2A0033 0%, #12001C 55%, #050007 100%);
+  }
+  #island-4 .stat{ border-color:#FF2E92; }
+  #island-4 .eyebrow{ color:#21F3FF; }
+  #island-4 h3{ color:#FF2E92; }
+
+  #island-5{
+    background:linear-gradient(160deg, #6B5B7A 0%, #C98A6B 55%, #F2C48D 130%);
+    color:#241A20;
+  }
+  #island-5 .stat{ border-color:#7A4A38; }
+  #island-5 .eyebrow{ color:#5B3B4A; }
+  #island-5 h3{ color:#5C2E1F; }
+  #island-5 .stat .k{ opacity:0.55; }
+
+  #island-6{
+    background:linear-gradient(160deg, #23272B 0%, #3B4147 55%, #565F66 130%);
+  }
+  #island-6 .stat{ border-color:#E4572E; }
+  #island-6 .eyebrow, #island-6 h3{ color:#E4572E; }
+
+  /* ---------- race feature ---------- */
+  .race-feature{
+    background:var(--asphalt);
+    padding:110px 0;
+    text-align:center;
+    border-top:1px solid rgba(242,246,245,0.08);
+    border-bottom:1px solid rgba(242,246,245,0.08);
+    position:relative;
+  }
+  .race-feature h2{
+    font-size:clamp(28px,5vw,46px);
+    color:var(--coral);
+    margin-bottom:18px;
+  }
+  .race-feature p{
+    max-width:560px;
+    margin:0 auto;
+    color:rgba(242,246,245,0.78);
+    font-size:17px;
+  }
+  .race-feature .tag{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--sand);
+    border:1px solid rgba(232,199,126,0.4);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:24px;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--ocean-deep);
+    padding:70px 0 40px;
+    text-align:center;
+  }
+  footer .brand{
+    font-family:var(--font-display);
+    font-size:22px;
+    color:var(--foam);
+    margin-bottom:10px;
+  }
+  footer .brand span{ color:var(--coral); }
+  footer p{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:rgba(242,246,245,0.55);
+    letter-spacing:1px;
+  }
+  footer .ver{
+    display:inline-block;
+    margin-top:22px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--sand);
+    border:1px solid rgba(232,199,126,0.35);
+    padding:6px 16px;
+    border-radius:999px;
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-switch" role="group" aria-label="Til tanlash / Выбор языка / Language">
+  <button type="button" data-lang="uz" class="active">UZ</button>
+  <button type="button" data-lang="ru">RU</button>
+  <button type="button" data-lang="en">EN</button>
+</div>
+
+<nav class="dots" aria-label="Orollar bo'yicha navigatsiya">
+  <a href="#island-1" data-i18n="dot1" aria-label="1"></a>
+  <a href="#island-2" data-i18n="dot2" aria-label="2"></a>
+  <a href="#island-3" data-i18n="dot3" aria-label="3"></a>
+  <a href="#island-4" data-i18n="dot4" aria-label="4"></a>
+  <a href="#island-5" data-i18n="dot5" aria-label="5"></a>
+  <a href="#island-6" data-i18n="dot6" aria-label="6"></a>
+</nav>
+
+<header class="hero">
+  <div class="kicker" data-i18n="hero.kicker"></div>
+  <h1 data-i18n-html="hero.title"></h1>
+  <p class="tagline" data-i18n="hero.tagline"></p>
+  <div class="meta-row">
+    <span><b>6</b> <span data-i18n="meta.islands"></span></span>
+    <span><b>6</b> <span data-i18n="meta.jobs"></span></span>
+    <span><b>1</b> <span data-i18n="meta.ocean"></span></span>
+    <span><b>v1.0</b> <span data-i18n="meta.version"></span></span>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w2" fill="#146B79" d="M0,60 C240,120 480,0 720,50 C960,100 1200,20 1440,70 L1440,140 L0,140 Z"></path>
+    <path fill="#0E4650" d="M0,90 C240,40 480,130 720,80 C960,30 1200,110 1440,60 L1440,140 L0,140 Z"></path>
+  </svg>
+  <div class="scroll-cue"><div class="line"></div><span data-i18n="hero.scroll"></span></div>
+</header>
+
+<section class="concept">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="concept.eyebrow"></span>
+      <h2 data-i18n="concept.h2"></h2>
+    </div>
+    <div class="body reveal">
+      <p data-i18n-html="concept.p1"></p>
+      <p data-i18n="concept.p2"></p>
+    </div>
+  </div>
+</section>
+
+<section class="map">
+  <div class="wrap">
+    <h2 class="reveal" data-i18n="map.h2"></h2>
+    <p class="sub reveal" data-i18n="map.sub"></p>
+  </div>
+  <div class="map-svg-wrap reveal">
+    <svg viewBox="0 0 1200 380" width="100%" style="max-width:1100px;margin:0 auto" role="img" aria-label="6 ta orolni bog'lovchi marshrut xaritasi">
+      <defs>
+        <path id="route" d="M80,260 C160,140 200,140 280,120 C360,100 400,220 480,280 C560,340 600,160 680,120 C760,80 800,220 880,280 C960,340 1000,180 1080,140" />
+      </defs>
+      <use href="#route" fill="none" stroke="rgba(242,246,245,0.28)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <circle r="7" fill="var(--coral)">
+        <animateMotion dur="16s" repeatCount="indefinite">
+          <mpath href="#route"/>
+        </animateMotion>
+      </circle>
+
+      <a href="#island-1" class="island-btn"><circle class="ring" cx="80" cy="260" r="22" fill="#B87B2E" opacity="0.9"/><text x="80" y="266" text-anchor="middle" class="num" font-size="16" fill="#14151A">1</text><text x="80" y="300" text-anchor="middle" class="label" fill="var(--sand)" data-i18n="map.l1"></text></a>
+      <a href="#island-2" class="island-btn"><circle class="ring" cx="280" cy="120" r="22" fill="#1C5C69" opacity="0.9"/><text x="280" y="126" text-anchor="middle" class="num" font-size="16" fill="#F2F6F5">2</text><text x="280" y="160" text-anchor="middle" class="label" fill="var(--sand)" data-i18n="map.l2"></text></a>
+      <a href="#island-3" class="island-btn"><circle class="ring" cx="480" cy="280" r="22" fill="#6E5A3C" opacity="0.9"/><text x="480" y="286" text-anchor="middle" class="num" font-size="16" fill="#F2F6F5">3</text><text x="480" y="320" text-anchor="middle" class="label" fill="var(--sand)" data-i18n="map.l3"></text></a>
+      <a href="#island-4" class="island-btn"><circle class="ring" cx="680" cy="120" r="22" fill="#2A0033" opacity="0.9"/><text x="680" y="126" text-anchor="middle" class="num" font-size="16" fill="#FF2E92">4</text><text x="680" y="160" text-anchor="middle" class="label" fill="var(--sand)" data-i18n="map.l4"></text></a>
+      <a href="#island-5" class="island-btn"><circle class="ring" cx="880" cy="280" r="22" fill="#C98A6B" opacity="0.9"/><text x="880" y="286" text-anchor="middle" class="num" font-size="16" fill="#241A20">5</text><text x="880" y="320" text-anchor="middle" class="label" fill="var(--sand)" data-i18n="map.l5"></text></a>
+      <a href="#island-6" class="island-btn"><circle class="ring" cx="1080" cy="140" r="22" fill="#3B4147" opacity="0.9"/><text x="1080" y="146" text-anchor="middle" class="num" font-size="16" fill="#F2F6F5">6</text><text x="1080" y="180" text-anchor="middle" class="label" fill="var(--sand)" data-i18n="map.l6"></text></a>
+    </svg>
+  </div>
+</section>
+
+<section id="island-1" class="island">
+  <span class="index-mark">01</span>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="emoji-mark">📦</div>
+      <span class="eyebrow" data-i18n="i1.eyebrow"></span>
+      <h3 data-i18n="i1.title"></h3>
+      <p class="desc" data-i18n="i1.desc"></p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><span class="k" data-i18n="i1.k1"></span><span class="v" data-i18n="i1.v1"></span></div>
+      <div class="stat"><span class="k" data-i18n="i1.k2"></span><span class="v" data-i18n="i1.v2"></span></div>
+      <div class="stat"><span class="k" data-i18n="i1.k3"></span><span class="v" data-i18n="i1.v3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="island-2" class="island">
+  <span class="index-mark">02</span>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="emoji-mark">🚕</div>
+      <span class="eyebrow" data-i18n="i2.eyebrow"></span>
+      <h3 data-i18n="i2.title"></h3>
+      <p class="desc" data-i18n="i2.desc"></p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><span class="k" data-i18n="i2.k1"></span><span class="v" data-i18n="i2.v1"></span></div>
+      <div class="stat"><span class="k" data-i18n="i2.k2"></span><span class="v" data-i18n="i2.v2"></span></div>
+      <div class="stat"><span class="k" data-i18n="i2.k3"></span><span class="v" data-i18n="i2.v3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="island-3" class="island">
+  <span class="index-mark">03</span>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="emoji-mark">🚚</div>
+      <span class="eyebrow" data-i18n="i3.eyebrow"></span>
+      <h3 data-i18n="i3.title"></h3>
+      <p class="desc" data-i18n="i3.desc"></p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><span class="k" data-i18n="i3.k1"></span><span class="v" data-i18n="i3.v1"></span></div>
+      <div class="stat"><span class="k" data-i18n="i3.k2"></span><span class="v" data-i18n="i3.v2"></span></div>
+      <div class="stat"><span class="k" data-i18n="i3.k3"></span><span class="v" data-i18n="i3.v3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="island-4" class="island">
+  <span class="index-mark">04</span>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="emoji-mark">🏎️</div>
+      <span class="eyebrow" data-i18n="i4.eyebrow"></span>
+      <h3 data-i18n="i4.title"></h3>
+      <p class="desc" data-i18n="i4.desc"></p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><span class="k" data-i18n="i4.k1"></span><span class="v" data-i18n="i4.v1"></span></div>
+      <div class="stat"><span class="k" data-i18n="i4.k2"></span><span class="v" data-i18n="i4.v2"></span></div>
+      <div class="stat"><span class="k" data-i18n="i4.k3"></span><span class="v" data-i18n="i4.v3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="island-5" class="island">
+  <span class="index-mark">05</span>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="emoji-mark">🏔️</div>
+      <span class="eyebrow" data-i18n="i5.eyebrow"></span>
+      <h3 data-i18n="i5.title"></h3>
+      <p class="desc" data-i18n="i5.desc"></p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><span class="k" data-i18n="i5.k1"></span><span class="v" data-i18n="i5.v1"></span></div>
+      <div class="stat"><span class="k" data-i18n="i5.k2"></span><span class="v" data-i18n="i5.v2"></span></div>
+      <div class="stat"><span class="k" data-i18n="i5.k3"></span><span class="v" data-i18n="i5.v3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="island-6" class="island">
+  <span class="index-mark">06</span>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="emoji-mark">🚛</div>
+      <span class="eyebrow" data-i18n="i6.eyebrow"></span>
+      <h3 data-i18n="i6.title"></h3>
+      <p class="desc" data-i18n="i6.desc"></p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><span class="k" data-i18n="i6.k1"></span><span class="v" data-i18n="i6.v1"></span></div>
+      <div class="stat"><span class="k" data-i18n="i6.k2"></span><span class="v" data-i18n="i6.v2"></span></div>
+      <div class="stat"><span class="k" data-i18n="i6.k3"></span><span class="v" data-i18n="i6.v3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="race-feature">
+  <div class="wrap reveal">
+    <div class="tag" data-i18n="race.tag"></div>
+    <h2 data-i18n="race.h2"></h2>
+    <p data-i18n="race.p"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">OROLLAR <span>OSHA</span></div>
+    <p data-i18n="footer.tagline"></p>
+    <div class="ver">v1.0</div>
+  </div>
+</footer>
+
+<script>
+  const translations = {
+    uz: {
+      dot1: "1-orol · Yetkazib berish", dot2: "2-orol · Taksi", dot3: "3-orol · Yuk tashish",
+      dot4: "4-orol · Ko'cha poygasi", dot5: "5-orol · Sayohat", dot6: "6-orol · Truck",
+      "hero.kicker": "🌊 Ochiq okean · 6 ta orol · 1 ta yo'l",
+      "hero.title": "OROLLAR<br><span>OSHA</span>",
+      "hero.tagline": "Tinch okeanining o‘rtasida, bir-biridan uzoqda joylashgan 6 ta orol. Har biriga faqat yo‘l orqali, mashinada yetib borasiz.",
+      "meta.islands": "orol", "meta.jobs": "kasb", "meta.ocean": "okean", "meta.version": "versiya",
+      "hero.scroll": "PASTGA TUSHING",
+      "concept.eyebrow": "G'oya",
+      "concept.h2": "Nega bitta shahar emas, 6 ta orol?",
+      "concept.p1": "Bitta katta shahar tez zerikadi: bir xil yo‘llar, bir xil atmosfera, bir xil topshiriqlar. Shuning uchun <strong>Orollar Osha</strong>da dunyo olti bo‘lakka bo‘lingan — har biri o‘z kasbi, o‘z ritmi va o‘z ranggi bilan.",
+      "concept.p2": "Orollar orasidagi yo‘l esa hech qachon zerikarli bo‘lmaydi. Ketayotganingizda yoningizdan tezroq mashina o‘tib ketishi mumkin — uni quvib, o‘sha yerning o‘zida to‘satdan poygaga chiqasiz.",
+      "map.h2": "Arxipelag xaritasi", "map.sub": "Har bir orolga bosing — o‘sha yerga tushib qolasiz.",
+      "map.l1": "START", "map.l2": "TAKSI", "map.l3": "YUK", "map.l4": "POYGA", "map.l5": "SAYOHAT", "map.l6": "TRUCK",
+      "i1.eyebrow": "1-orol · Start oroli", "i1.title": "Yetkazib beruvchi",
+      "i1.desc": "Sayohat shu yerdan boshlanadi. Uzum Marketdan buyurtma qilingan narsalarni mijozlarga yetkazib berasiz. Orol katta — topshiriqlar ham kam emas.",
+      "i1.k1": "Vazifa", "i1.v1": "Onlayn buyurtmalarni yetkazib berish",
+      "i1.k2": "Mashina", "i1.v2": "Yengil avtomobil",
+      "i1.k3": "Atmosfera", "i1.v3": "Shahar ohangi, boshlang'ich orol",
+      "i2.eyebrow": "2-orol · Taksi", "i2.title": "Taksichi",
+      "i2.desc": "Xaritada mijozlar qizil nuqta bilan ko‘rsatiladi. Ularni topib, olib, kerakli manzilga eltib qo‘yasiz. Orol qanchalik kichik bo‘lsa, ish shuncha qizg‘in.",
+      "i2.k1": "Mijozlar", "i2.v1": "10–15 ta yo'lovchi",
+      "i2.k2": "Belgi", "i2.v2": "Qizil nuqta — xaritadagi mijoz",
+      "i2.k3": "Ritm", "i2.v3": "Zich, doimiy harakatda",
+      "i3.eyebrow": "3-orol · Yuk tashish", "i3.title": "Pritsepli haydovchi",
+      "i3.desc": "Mashinangiz orqasiga pritsep taqiladi va yuk og‘irlashadi. Tepaliklardan ehtiyotkorlik bilan o‘tib, yukni turli manzillarga eltasiz.",
+      "i3.k1": "Yuk", "i3.v1": "Og'ir pritsep bilan tashish",
+      "i3.k2": "Relyef", "i3.v2": "Tepaliklar, sekin yo'l",
+      "i3.k3": "Uslub", "i3.v3": "Hisob-kitob bilan haydash",
+      "i4.eyebrow": "4-orol · Ko'cha poygasi", "i4.title": "Poygachi",
+      "i4.desc": "Bu yerda faqat tezlik gapiradi. Ko'cha poygalarida raqiblaringiz bilan bellashib, tungi shahar bo'ylab uchasiz.",
+      "i4.k1": "Maqsad", "i4.v1": "Tezlik va poyga",
+      "i4.k2": "Muhit", "i4.v2": "Tungi ko'cha poygalari",
+      "i4.k3": "Raqib", "i4.v3": "Ko'cha poygachilari",
+      "i5.eyebrow": "5-orol · Sayohat", "i5.title": "Sayohatchi",
+      "i5.desc": "Bu yerda vazifa yo'q — faqat yo'l. Tog'larga, chiroyli manzaralarga chiqib, atmosferadan bahramand bo'lasiz. Boshqa orollarga nisbatan ancha tinch.",
+      "i5.k1": "Temp", "i5.v1": "Sokin, shoshilmasdan",
+      "i5.k2": "Manzara", "i5.v2": "Tog'lar va yo'l manzaralari",
+      "i5.k3": "Maqsad", "i5.v3": "Dam olish, tomosha qilish",
+      "i6.eyebrow": "6-orol · Truck", "i6.title": "Truck haydovchisi",
+      "i6.desc": "O'yin bu yerda tubdan o'zgaradi. Endi yengil mashina emas — katta truck haydaysiz va yuklarni turli lokatsiyalarga eltasiz.",
+      "i6.k1": "Mashina", "i6.v1": "Truck",
+      "i6.k2": "Yuk", "i6.v2": "Turli xil yuklar",
+      "i6.k3": "Masshtab", "i6.v3": "Katta lokatsiyalar orasida",
+      "race.tag": "Yo'l bo'yi xususiyati", "race.h2": "To'satdan poyga",
+      "race.p": "Oddiy yo‘lda ketayotganingizda yoningizdan sizdan tezroq bir mashina o‘tib ketishi mumkin. Uni quvib, o‘sha yerning o‘zida spontan poygaga chiqasiz — bu oddiy yo‘lni ham his-hayajonga to‘ldiradi.",
+      "footer.tagline": "6 OROL · 6 KASB · 1 OKEAN"
+    },
+    ru: {
+      dot1: "Остров 1 · Доставка", dot2: "Остров 2 · Такси", dot3: "Остров 3 · Грузы",
+      dot4: "Остров 4 · Уличные гонки", dot5: "Остров 5 · Путешествие", dot6: "Остров 6 · Грузовик",
+      "hero.kicker": "🌊 Открытый океан · 6 островов · 1 дорога",
+      "hero.title": "ОСТРОВА<br><span>ОКЕАНА</span>",
+      "hero.tagline": "Посреди Тихого океана, далеко друг от друга, расположены 6 островов. До каждого можно добраться только по дороге, на машине.",
+      "meta.islands": "островов", "meta.jobs": "профессий", "meta.ocean": "океан", "meta.version": "версия",
+      "hero.scroll": "ЛИСТАЙТЕ ВНИЗ",
+      "concept.eyebrow": "Идея",
+      "concept.h2": "Почему не один город, а 6 островов?",
+      "concept.p1": "Один большой город быстро надоедает: одни и те же дороги, одна атмосфера, одни задания. Поэтому в <strong>Orollar Osha</strong> мир разделён на шесть частей — у каждой своя профессия, свой ритм и свой цвет.",
+      "concept.p2": "А дорога между островами никогда не будет скучной. Пока вы едете, мимо может промчаться более быстрая машина — догоните её, и тут же начнётся спонтанная гонка.",
+      "map.h2": "Карта архипелага", "map.sub": "Нажмите на остров — и окажетесь там.",
+      "map.l1": "СТАРТ", "map.l2": "ТАКСИ", "map.l3": "ГРУЗ", "map.l4": "ГОНКИ", "map.l5": "ПУТЬ", "map.l6": "ГРУЗОВИК",
+      "i1.eyebrow": "Остров 1 · Стартовый", "i1.title": "Курьер",
+      "i1.desc": "Путешествие начинается здесь. Вы доставляете заказы, оформленные в Uzum Market, их владельцам. Остров большой — заданий немало.",
+      "i1.k1": "Задача", "i1.v1": "Доставка онлайн-заказов",
+      "i1.k2": "Машина", "i1.v2": "Лёгкий автомобиль",
+      "i1.k3": "Атмосфера", "i1.v3": "Городской тон, стартовый остров",
+      "i2.eyebrow": "Остров 2 · Такси", "i2.title": "Таксист",
+      "i2.desc": "На карте пассажиры отмечены красной точкой. Находите их, забираете и отвозите по нужному адресу. Чем меньше остров, тем плотнее работа.",
+      "i2.k1": "Пассажиры", "i2.v1": "10–15 человек",
+      "i2.k2": "Метка", "i2.v2": "Красная точка на карте",
+      "i2.k3": "Ритм", "i2.v3": "Плотный, без остановок",
+      "i3.eyebrow": "Остров 3 · Грузоперевозки", "i3.title": "Водитель с прицепом",
+      "i3.desc": "К машине крепится прицеп, и груз становится тяжелее. Вы аккуратно преодолеваете подъёмы и развозите груз по разным точкам.",
+      "i3.k1": "Груз", "i3.v1": "Тяжёлый прицеп",
+      "i3.k2": "Рельеф", "i3.v2": "Холмы, медленная езда",
+      "i3.k3": "Стиль", "i3.v3": "Расчётливое вождение",
+      "i4.eyebrow": "Остров 4 · Уличные гонки", "i4.title": "Гонщик",
+      "i4.desc": "Здесь говорит только скорость. Вы участвуете в уличных гонках и соперничаете с другими гонщиками в ночном городе.",
+      "i4.k1": "Цель", "i4.v1": "Скорость и гонки",
+      "i4.k2": "Обстановка", "i4.v2": "Ночные уличные гонки",
+      "i4.k3": "Соперники", "i4.v3": "Уличные гонщики",
+      "i5.eyebrow": "Остров 5 · Путешествие", "i5.title": "Путешественник",
+      "i5.desc": "Здесь нет заданий — только дорога. Вы едете в горы, к красивым видам, и наслаждаетесь атмосферой. Спокойнее остальных островов.",
+      "i5.k1": "Темп", "i5.v1": "Спокойный, без спешки",
+      "i5.k2": "Пейзаж", "i5.v2": "Горы и дорожные виды",
+      "i5.k3": "Цель", "i5.v3": "Отдых, созерцание",
+      "i6.eyebrow": "Остров 6 · Грузовик", "i6.title": "Дальнобойщик",
+      "i6.desc": "Здесь игра меняется полностью. Теперь вы за рулём не лёгкой машины, а большого грузовика и развозите грузы по разным локациям.",
+      "i6.k1": "Машина", "i6.v1": "Грузовик",
+      "i6.k2": "Груз", "i6.v2": "Разные виды грузов",
+      "i6.k3": "Масштаб", "i6.v3": "Крупные локации",
+      "race.tag": "Особенность дороги", "race.h2": "Внезапная гонка",
+      "race.p": "Пока вы едете по обычной дороге, мимо может промчаться машина быстрее вашей. Догоните её — и тут же начнётся спонтанная гонка, которая превращает обычную поездку в яркие эмоции.",
+      "footer.tagline": "6 ОСТРОВОВ · 6 ПРОФЕССИЙ · 1 ОКЕАН"
+    },
+    en: {
+      dot1: "Island 1 · Delivery", dot2: "Island 2 · Taxi", dot3: "Island 3 · Hauling",
+      dot4: "Island 4 · Street Racing", dot5: "Island 5 · Road Trip", dot6: "Island 6 · Trucking",
+      "hero.kicker": "🌊 Open ocean · 6 islands · 1 road",
+      "hero.title": "OROLLAR<br><span>OSHA</span>",
+      "hero.tagline": "In the middle of the Pacific, six islands sit far apart from each other. The only way to reach any of them is by road, behind the wheel.",
+      "meta.islands": "islands", "meta.jobs": "jobs", "meta.ocean": "ocean", "meta.version": "version",
+      "hero.scroll": "SCROLL DOWN",
+      "concept.eyebrow": "The idea",
+      "concept.h2": "Why 6 islands instead of one city?",
+      "concept.p1": "One big city gets old fast: same roads, same mood, same missions. That's why <strong>Orollar Osha</strong> splits the world into six pieces — each with its own job, its own pace, and its own color.",
+      "concept.p2": "The road between islands is never boring either. While you're driving, a faster car might blow past you — chase it down, and a spontaneous race starts right there.",
+      "map.h2": "Archipelago map", "map.sub": "Click any island to jump straight there.",
+      "map.l1": "START", "map.l2": "TAXI", "map.l3": "CARGO", "map.l4": "RACE", "map.l5": "TRIP", "map.l6": "TRUCK",
+      "i1.eyebrow": "Island 1 · Starting island", "i1.title": "Delivery driver",
+      "i1.desc": "The journey starts here. You deliver orders placed on Uzum Market to their owners. It's a big island, so there's no shortage of missions.",
+      "i1.k1": "Task", "i1.v1": "Delivering online orders",
+      "i1.k2": "Vehicle", "i1.v2": "Light car",
+      "i1.k3": "Atmosphere", "i1.v3": "City tone, starting island",
+      "i2.eyebrow": "Island 2 · Taxi", "i2.title": "Taxi driver",
+      "i2.desc": "Passengers show up as a red dot on the map. Find them, pick them up, and drop them at their destination. The smaller the island, the busier the work.",
+      "i2.k1": "Passengers", "i2.v1": "10–15 riders",
+      "i2.k2": "Marker", "i2.v2": "Red dot on the map",
+      "i2.k3": "Pace", "i2.v3": "Tight, constant motion",
+      "i3.eyebrow": "Island 3 · Hauling", "i3.title": "Trailer driver",
+      "i3.desc": "A trailer gets hitched to your car and the load gets heavy. You take hills carefully and deliver cargo to different spots.",
+      "i3.k1": "Load", "i3.v1": "Heavy trailer",
+      "i3.k2": "Terrain", "i3.v2": "Hills, slower driving",
+      "i3.k3": "Style", "i3.v3": "Careful, calculated driving",
+      "i4.eyebrow": "Island 4 · Street racing", "i4.title": "Racer",
+      "i4.desc": "Only speed talks here. You take part in street races and go head to head with rivals across a night-lit city.",
+      "i4.k1": "Goal", "i4.v1": "Speed and racing",
+      "i4.k2": "Setting", "i4.v2": "Night street races",
+      "i4.k3": "Rivals", "i4.v3": "Street racers",
+      "i5.eyebrow": "Island 5 · Road trip", "i5.title": "Traveler",
+      "i5.desc": "No missions here — just the road. You drive up into the mountains, take in the views, and soak in the atmosphere. Calmer than the rest.",
+      "i5.k1": "Pace", "i5.v1": "Calm, unhurried",
+      "i5.k2": "Scenery", "i5.v2": "Mountains and roadside views",
+      "i5.k3": "Goal", "i5.v3": "Rest and sightseeing",
+      "i6.eyebrow": "Island 6 · Trucking", "i6.title": "Truck driver",
+      "i6.desc": "The game changes completely here. You're no longer in a light car — you're behind the wheel of a big truck, hauling loads to different locations.",
+      "i6.k1": "Vehicle", "i6.v1": "Truck",
+      "i6.k2": "Load", "i6.v2": "Various cargo types",
+      "i6.k3": "Scale", "i6.v3": "Large-scale locations",
+      "race.tag": "On-the-road feature", "race.h2": "Sudden race",
+      "race.p": "While you're cruising down an ordinary road, a car faster than yours might zoom past. Chase it down and a spontaneous race kicks off right there — turning even a plain drive into a rush.",
+      "footer.tagline": "6 ISLANDS · 6 JOBS · 1 OCEAN"
+    }
+  };
+
+  function applyLang(lang){
+    const dict = translations[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+  });
+
+  applyLang('uz');
+
+  // Smooth active-dot tracking
+  const sections = document.querySelectorAll('.island');
+  const dots = document.querySelectorAll('.dots a');
+  const dotMap = {};
+  dots.forEach(d => dotMap[d.getAttribute('href').slice(1)] = d);
+
+  const dotObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        dots.forEach(d => d.classList.remove('active'));
+        const dot = dotMap[entry.target.id];
+        if (dot) dot.classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => dotObserver.observe(s));
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
